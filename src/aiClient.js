@@ -4,7 +4,7 @@ const { app } = require('electron');
 const { getOpenAiApiKeySync } = require('./secureCredentials');
 
 const DUMMY_GROQ_KEY = 'groq-dummy-replace-with-your-key';
-const DEFAULT_GROQ_MODEL = 'meta-llama/llama-4-scout-17b-16e-instruct';
+const DEFAULT_GROQ_MODEL = 'qwen/qwen3.6-27b';
 const DEFAULT_OPENAI_MODEL = 'gpt-4o-mini';
 const OPENAI_CHAT_URL = 'https://api.openai.com/v1/chat/completions';
 const PROMPTS_PATH = path.join(__dirname, '..', 'config', 'ai-prompts.json');
