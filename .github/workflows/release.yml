@@ -14,15 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            artifact_name: linux-build
-            build_script: dist:linux
           - os: windows-latest
             artifact_name: windows-build
             build_script: dist:win
-          - os: macos-latest
-            artifact_name: macos-build
-            build_script: dist:mac
 
     runs-on: ${{ matrix.os }}
 

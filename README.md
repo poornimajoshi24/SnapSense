@@ -27,20 +27,9 @@
 
 ## Requirements
 
-- **Windows** (x64), **Linux** (x86_64 AppImage), or **macOS** (Apple Silicon DMG) for running release builds.
+- **Windows** (x64) for running release builds.
 - **Node.js** 18+ for development and builds.
 - A **Groq API key** ([Groq Console](https://console.groq.com/)) for live AI (not needed for **Test** mode).
-
-### macOS (Apple Silicon DMG)
-
-| Topic | What to do |
-|--------|------------|
-| **Capture shortcut** | **⌘⌥S** — **Command + Option + S** (same idea as Win+Alt+S on Windows). The app registers this explicitly on macOS. |
-| **Gatekeeper / “damaged” app** | Unsigned builds: **Right‑click the app → Open** the first time, or allow in **System Settings → Privacy & Security**. |
-| **Screen Recording** | Required for `desktopCapturer`. Go to **System Settings → Privacy & Security → Screen Recording** and enable **SnapSense**, then **quit and reopen** the app. If the shortcut “does nothing” or capture never starts, this is usually the cause. |
-| **Accessibility** | If the global shortcut still never fires, enable **SnapSense** under **System Settings → Privacy & Security → Accessibility** (Electron may prompt when you first run the app). |
-| **Tray** | SnapSense lives in the **menu bar**. Use **Capture region** if the shortcut is blocked by another app. |
-| **Install location** | Prefer dragging **SnapSense.app** into **Applications** before running (more stable than running only from the DMG mount). |
 
 ---
 
@@ -60,7 +49,7 @@ GROQ_KEY=your_groq_api_key_here
 npm run dev
 ```
 
-The app runs in the system tray / menu bar. Use the shortcut (**Win + Alt + S** on Windows, **⌘ + Option + S** on macOS) or the tray menu → **Capture region**.
+The app runs in the system tray. Use the shortcut (**Win + Alt + S**) or the tray menu → **Capture region**.
 
 ---
 
@@ -82,9 +71,6 @@ Example using only the shell (no `.env`):
 ```bash
 # Windows PowerShell
 $env:GROQ_KEY="gsk_..."; npm run dist:win:local
-
-# macOS / Linux
-GROQ_KEY="gsk_..." npm run dist:mac:local
 ```
 
 `.env` is gitignored — do not commit it.
@@ -121,20 +107,18 @@ All `dist` scripts run `bake-key-for-dist.js` first, then **electron-builder**.
 | Command | Output (under `dist/`) |
 |---------|------------------------|
 | `npm run dist:win` | Windows NSIS `SnapSense-Setup-<version>.exe` |
-| `npm run dist:linux` | Linux `SnapSense-<version>-x86_64.AppImage` |
-| `npm run dist:mac` | macOS `SnapSense-<version>-arm64.dmg` |
-| `npm run dist` | Default targets from `package.json` |
+| `npm run dist` | Windows NSIS installer (via `package.json`) |
 | `npm run pack` | Unpacked app dir for quick testing |
 
 Use **`*:local`** variants (`dist:win:local`, etc.) to build **without** publishing to GitHub (adds `--publish never`).
 
-After a full multi-target build, `scripts/prune-release-artifacts.js` keeps primary installers (`.exe`, `.dmg`, `.AppImage`) and removes extra side files in `dist/` before upload.
+After a build, `scripts/prune-release-artifacts.js` keeps primary installers (`.exe`) and removes extra side files in `dist/` before upload.
 
 ---
 
 ## Releases (tags & CI)
 
-- Pushing a **git tag** matching `*` triggers **Build Release** on Ubuntu, Windows, and macOS runners.
+- Pushing a **git tag** matching `*` triggers **Build Release** on Windows runners.
 - Each job runs the matching `npm run dist:*`, publishes installers to that tag’s **GitHub Release** (via electron-builder + `GH_TOKEN`), and uploads `dist/**` as workflow artifacts for backup.
 
 ---

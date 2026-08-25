@@ -19,8 +19,6 @@ const ROW_1 = [
 
 const ROW_2 = [
   'Windows',
-  'macOS',
-  'Linux',
   'Voice Input',
   'AI Follow-up Chat',
   'Groq Powered',

@@ -4,27 +4,18 @@ const REPO = 'hellofaizan/SnapSense'
 
 /**
  * Recognise the visitor's OS from the browser user-agent.
- * Returns one of: 'windows' | 'mac' | 'linux'
+ * Returns 'windows' strictly.
  */
 export function detectOS() {
-  if (typeof navigator === 'undefined') return 'windows'
-  const ua = navigator.userAgent
-  if (/Win/i.test(ua)) return 'windows'
-  if (/Mac/i.test(ua)) return 'mac'
-  if (/Linux/i.test(ua)) return 'linux'
   return 'windows'
 }
 
 /**
  * Maps each platform to the filename pattern electron-builder produces.
  * - Windows  → SnapSense-Setup-x.y.z.exe
- * - macOS    → SnapSense-x.y.z-arm64.dmg  (arm64 runs on Intel via Rosetta 2)
- * - Linux    → SnapSense-x.y.z-x86_64.AppImage
  */
 export const OS_CONFIGS = {
-  windows: { label: 'Windows', ext: '.exe',      pattern: /\.exe$/i },
-  mac:     { label: 'macOS',   ext: '.dmg',      pattern: /\.dmg$/i },
-  linux:   { label: 'Linux',   ext: '.AppImage', pattern: /\.AppImage$/i },
+  windows: { label: 'Windows', ext: '.exe', pattern: /\.exe$/i },
 }
 
 function formatBytes(bytes) {
@@ -38,8 +29,8 @@ function formatBytes(bytes) {
  *
  * Returns:
  *  {
- *    os:      'windows' | 'mac' | 'linux'    — detected OS
- *    assets:  { windows, mac, linux } | null  — null while loading or on error
+ *    os:      'windows'                       — detected OS
+ *    assets:  { windows } | null              — null while loading or on error
  *    loading: boolean
  *    releasesUrl: string                       — fallback link to releases page
  *  }
