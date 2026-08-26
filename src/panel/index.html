@@ -198,55 +198,23 @@
         </div>
       </div>
       <div class="panel-body" id="section-lens" hidden>
-        <div class="lens-stack">
-          <webview
-            id="lens-view"
-            allowpopups
-            partition="persist:snapsense-lens"
-            useragent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-          ></webview>
-          <div id="lens-loading" class="lens-loading">
-            <div class="lens-loading-inner lens-shimmer-stage lens-shimmer-mixed">
-              <p class="lens-loading-label">Loading Lens…</p>
-              <div class="lens-sk-grid">
-                <div class="shimmer-media lens-tile" aria-hidden="true"></div>
-                <div class="shimmer-media lens-tile" aria-hidden="true"></div>
-                <div class="lens-sk-textcol">
-                  <div class="shimmer-line shimmer-title w-95"></div>
-                  <div class="shimmer-line w-75 d2"></div>
-                  <div class="shimmer-line w-55 d3"></div>
-                </div>
-              </div>
-              <div class="shimmer-media lens-hero" aria-hidden="true"></div>
-              <div class="lens-sk-mid">
-                <div class="shimmer-circle md" aria-hidden="true"></div>
-                <div class="lens-sk-lines">
-                  <div class="shimmer-line w-100"></div>
-                  <div class="shimmer-line w-88 d2"></div>
-                  <div class="shimmer-line w-70 d4"></div>
-                </div>
-              </div>
-              <div class="shimmer-line w-92 d1"></div>
-              <div class="shimmer-line w-80 d3"></div>
-              <div class="shimmer-line w-65 d5"></div>
+        <div class="lens-stack lens-card-view">
+          <div class="lens-card-inner">
+            <div class="lens-preview-box">
+              <img id="lens-img-preview" class="lens-preview-img" src="" alt="Screenshot preview" />
+            </div>
+            <div class="lens-card-info">
+              <h3 class="lens-card-title">Google Lens Search</h3>
+              <p class="lens-card-desc">
+                Screenshot has been <strong>copied to your clipboard</strong>. Click below to open Google Lens, then press <kbd class="lens-kbd">⌘V</kbd> (or <kbd class="lens-kbd">Ctrl+V</kbd>) to paste!
+              </p>
+              <button type="button" id="lens-open-browser" class="btn-primary lens-open-btn">
+                <img class="img-ico" src="../../assets/icons/external-link.svg" width="16" height="16" alt="" />
+                Open Google Lens in Browser
+              </button>
             </div>
           </div>
           <div id="lens-error" class="lens-error" hidden></div>
-          <button
-            type="button"
-            id="lens-open-browser"
-            class="lens-float-external icon-btn ghost"
-            title="Open Google Lens in your browser — screenshot is copied; paste with Ctrl+V or ⌘V"
-            aria-label="Open Google Lens in browser; paste capture with keyboard shortcut"
-          >
-            <img
-              class="img-ico"
-              src="../../assets/icons/external-link.svg"
-              width="18"
-              height="18"
-              alt=""
-            />
-          </button>
         </div>
       </div>
     </div>

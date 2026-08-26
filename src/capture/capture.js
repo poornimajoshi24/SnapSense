@@ -122,6 +122,9 @@ async function freezeFrame() {
   stream.getTracks().forEach((t) => t.stop());
   video.srcObject = null;
   ready = true;
+  if (window.snapsense && typeof window.snapsense.sendFrameFrozen === 'function') {
+    window.snapsense.sendFrameFrozen();
+  }
   drawSelection();
 }
 

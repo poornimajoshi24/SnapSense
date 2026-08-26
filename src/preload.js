@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('snapsense', {
   },
   sendCaptureResult: (payload) => ipcRenderer.send('capture-result', payload),
   sendCaptureCancel: () => ipcRenderer.send('capture-cancel'),
+  sendFrameFrozen: () => ipcRenderer.send('capture-frame-frozen'),
 
   onModeStripInit: (fn) => {
     const handler = (_, payload) => fn(payload);
@@ -43,7 +44,7 @@ contextBridge.exposeInMainWorld('snapsense', {
     return r;
   },
   openExternal: (url) => ipcRenderer.invoke('open-external', { url }),
-  openLensInBrowser: (imageDataUrl) => ipcRenderer.invoke('open-lens-in-browser', { imageDataUrl }),
+  openLensInBrowser: (imageDataUrl, searchUrl) => ipcRenderer.invoke('open-lens-in-browser', { imageDataUrl, searchUrl }),
   getApiKeyStatus: () => ipcRenderer.invoke('get-api-key-status'),
   getModelMode: () => ipcRenderer.invoke('get-model-mode'),
   setModelMode: (mode) => ipcRenderer.invoke('set-model-mode', { mode }),

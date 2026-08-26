@@ -477,8 +477,11 @@ async function runTextExtractFlow() {
   textLoadingEl.innerHTML = textModeSkeletonHtml();
 
   try {
-    const { text } = await window.snapsense.extractText(imageDataUrl);
-    const finalText = text || '';
+    const res = await window.snapsense.extractText(imageDataUrl);
+    if (res && res.error) {
+      throw new Error(res.error);
+    }
+    const finalText = res?.text || '';
     textLoadingEl.hidden = true;
     textLoadingEl.innerHTML = '';
 
@@ -547,40 +550,23 @@ function syncLensWebviewPresentation() {
 }
 
 async function runLensFlow() {
-  lensSessionPending = true;
-  lensUploadPhase = true;
-  lensEmbedFallbackOpened = false;
+  const lensPreviewImg = document.getElementById('lens-img-preview');
+  if (lensPreviewImg) {
+    lensPreviewImg.src = imageDataUrl;
+  }
   if (lensErrorEl) {
     lensErrorEl.hidden = true;
     lensErrorEl.textContent = '';
   }
   activeLensUrl = 'https://lens.google.com/';
-  lensLoadingEl.hidden = false;
-
-  try {
-    if (typeof lensWebview.stop === 'function') {
-      lensWebview.stop();
-    }
-  } catch {
-    /* ignore */
-  }
 
   try {
     const result = await window.snapsense.createLensSession(imageDataUrl);
     const url = result?.url || 'https://lens.google.com/';
     activeLensUrl = url;
-    lensUploadPhase = false;
-    lensWebview.src = url;
-  } catch (e) {
-    lensUploadPhase = false;
-    lensSessionPending = false;
-    lensLoadingEl.hidden = true;
-    if (lensErrorEl) {
-      lensErrorEl.hidden = false;
-      lensErrorEl.textContent =
-        e?.message || 'Could not reach Google Lens. Try “Open in browser”.';
-    }
-    lensWebview.src = 'https://lens.google.com/';
+    window.snapsense.openLensInBrowser(imageDataUrl, url).catch(() => {});
+  } catch {
+    window.snapsense.openLensInBrowser(imageDataUrl, 'https://lens.google.com/').catch(() => {});
   }
 }
 
@@ -740,7 +726,7 @@ lensOpenExternalBtn.addEventListener('click', async () => {
     return;
   }
   try {
-    const r = await window.snapsense.openLensInBrowser(imageDataUrl);
+    const r = await window.snapsense.openLensInBrowser(imageDataUrl, activeLensUrl);
     if (r && r.ok === false && lensErrorEl) {
       lensErrorEl.hidden = false;
       lensErrorEl.textContent =
@@ -762,61 +748,23 @@ lensOpenExternalBtn.addEventListener('click', async () => {
   }
 });
 
-lensWebview.addEventListener('dom-ready', () => {
-  syncLensWebviewPresentation();
-});
-
-lensWebview.addEventListener('did-navigate', (e) => {
-  if (e.url && /^https?:\/\//i.test(e.url)) {
-    activeLensUrl = e.url;
-  }
-});
-
-lensWebview.addEventListener('did-navigate-in-page', (e) => {
-  if (e.url && /^https?:\/\//i.test(e.url)) {
-    activeLensUrl = e.url;
-  }
-});
-
-lensWebview.addEventListener('did-stop-loading', () => {
-  if (lensUploadPhase) {
-    return;
-  }
-  const u = getLensWebviewUrl();
-  if (lensSessionPending) {
-    if (u && u.startsWith('http')) {
-      lensLoadingEl.hidden = true;
-      lensSessionPending = false;
-      if (lensErrorEl) {
-        lensErrorEl.hidden = true;
-      }
-      syncLensWebviewPresentation();
-    }
-    return;
-  }
-  if (u && u.startsWith('http')) {
-    lensLoadingEl.hidden = true;
+if (lensWebview) {
+  lensWebview.addEventListener('dom-ready', () => {
     syncLensWebviewPresentation();
-  }
-});
+  });
 
-lensWebview.addEventListener('did-fail-load', (e) => {
-  const v = e.validatedURL || '';
-  if (!v || v.startsWith('about:')) {
-    return;
-  }
-  lensSessionPending = false;
-  lensLoadingEl.hidden = true;
-  if (lensErrorEl) {
-    lensErrorEl.hidden = false;
-    lensErrorEl.textContent =
-      'Google Lens often cannot run inside this window. Opening results in your browser…';
-  }
-  if (!lensEmbedFallbackOpened && imageDataUrl && imageDataUrl.startsWith('data:')) {
-    lensEmbedFallbackOpened = true;
-    window.snapsense.openLensInBrowser(imageDataUrl);
-  }
-});
+  lensWebview.addEventListener('did-navigate', (e) => {
+    if (e.url && /^https?:\/\//i.test(e.url)) {
+      activeLensUrl = e.url;
+    }
+  });
+
+  lensWebview.addEventListener('did-navigate-in-page', (e) => {
+    if (e.url && /^https?:\/\//i.test(e.url)) {
+      activeLensUrl = e.url;
+    }
+  });
+}
 
 if (modelModeSelect) {
   modelModeSelect.addEventListener('change', async () => {

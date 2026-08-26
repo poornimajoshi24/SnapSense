@@ -770,7 +770,7 @@ function createModeStripWindow() {
     }
   });
 
-  modeStripWin.setAlwaysOnTop(true, 'pop-up-menu');
+  modeStripWin.setAlwaysOnTop(true, 'screen-saver', 1);
   modeStripWin.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
 
   modeStripWin
@@ -778,9 +778,7 @@ function createModeStripWindow() {
     .catch((e) => log.error('main', 'loadFile mode strip', e));
 
   modeStripWin.once('ready-to-show', () => {
-    if (!modeStripWin.isDestroyed()) {
-      modeStripWin.show();
-    }
+    // Hidden initially; shown when captureWin emits capture-frame-frozen
   });
 
   modeStripWin.webContents.once('did-finish-load', () => {
@@ -1183,6 +1181,12 @@ function setupIpc() {
     }
   });
 
+  ipcMain.on('capture-frame-frozen', () => {
+    if (modeStripWin && !modeStripWin.isDestroyed()) {
+      modeStripWin.show();
+    }
+  });
+
   ipcMain.handle('get-api-key-status', () => {
     return getAiKeyStatus();
   });
@@ -1250,7 +1254,7 @@ function setupIpc() {
    * browser won't have the same session. Copy the capture to the clipboard and open
    * Lens so the user can paste (Ctrl+V / ⌘V) once — same image as in the panel.
    */
-  ipcMain.handle('open-lens-in-browser', async (_evt, { imageDataUrl }) => {
+  ipcMain.handle('open-lens-in-browser', async (_evt, { imageDataUrl, searchUrl }) => {
     let copied = false;
     try {
       if (panelWin && !panelWin.isDestroyed()) {
@@ -1294,8 +1298,9 @@ function setupIpc() {
       log.warn('main', 'Lens → browser clipboard', { message: e.message });
     }
 
+    const targetUrl = searchUrl && /^https?:\/\//i.test(searchUrl) ? searchUrl : 'https://lens.google.com/';
     try {
-      await shell.openExternal('https://lens.google.com/');
+      await shell.openExternal(targetUrl);
     } catch (e) {
       log.error('main', 'Lens → browser openExternal', { message: e.message });
       return { ok: false, copied };
