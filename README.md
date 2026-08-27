@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/hellofaizan/SnapSense/releases/latest">
+  <a href="https://github.com/poornimajoshi24/SnapSense/releases/latest">
     <img src="assets/icon.png" alt="SnapSense" width="160" height="160" />
   </a>
 </p>
@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://snapsense-tawny.vercel.app/">Website</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/hellofaizan/SnapSense/releases/latest">Download latest release</a>
+  <a href="https://github.com/poornimajoshi24/SnapSense/releases/latest">Download latest release</a>
 </p>
 
 ---
@@ -146,4 +146,4 @@ The `frontend/` folder is a separate Vite + React landing page. See `frontend/pa
 
 ## License
 
-Copyright © SnapSense. All rights reserved. *(Update this section when you choose a license.)*
+Copyright © 2026 Poornima Joshi. All rights reserved.
