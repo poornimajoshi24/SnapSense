@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/poornimajoshi24/SnapSense/releases/latest">
+  <a href="https://github.com/hellofaizan/SnapSense/releases/latest">
     <img src="assets/icon.png" alt="SnapSense" width="160" height="160" />
   </a>
 </p>
@@ -13,10 +13,19 @@
 <p align="center">
   <a href="https://snapsense-tawny.vercel.app/">Website</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/poornimajoshi24/SnapSense/releases/latest">Download latest release</a>
+  <a href="https://github.com/hellofaizan/SnapSense/releases/latest">Download latest release</a>
 </p>
 
 ---
+
+## Team & credits
+
+SnapSense was built at the **Cursor hackathon (2026)** by a team of two:
+
+- **Mohammad Faizan** ([@hellofaizan](https://github.com/hellofaizan)): original app, capture flow and UI. The main repository, with the full commit history and official releases, is [hellofaizan/SnapSense](https://github.com/hellofaizan/SnapSense).
+- **Poornima Joshi** ([@poornimajoshi24](https://github.com/poornimajoshi24)): Groq AI integration and model configuration, and the Windows build and release pipeline.
+
+This repository is my copy of our team project. Download links point to the main repository's releases.
 
 ## Features
 
@@ -146,4 +155,4 @@ The `frontend/` folder is a separate Vite + React landing page. See `frontend/pa
 
 ## License
 
-Copyright © 2026 Poornima Joshi. All rights reserved.
+Copyright © 2026 Mohammad Faizan and Poornima Joshi. All rights reserved.
